@@ -95,7 +95,7 @@ const server = http.createServer(async (req, res) => {
     req.on('data', chunk => body += chunk);
     req.on('end', async () => {
       try {
-        const data = JSON.parse(body);
+        const data = JSON.parse(body || 'null');
         let response;
 
         switch (req.url) {
