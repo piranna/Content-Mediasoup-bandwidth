@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="description" content="Mediasoup bandwidth testing">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=yes, initial-scale=1, maximum-scale=1">
+    <title>Mediasoup: adjust bandwidth</title>
+    <link rel="stylesheet" href="/public/main.css">
+  </head>
+
+  <body>
+
+    <div id="container">
+      <h1>Mediasoup <span>adjust bandwidth</span></h1>
+
+      <video id="localVideo" playsinline autoplay muted></video>
+      <video id="remoteVideo" playsinline autoplay></video>
+
+      <div id="buttons">
+        <label>Bandwidth:</label>
+        <select id="bandwidth" disabled>
+          <option value="unlimited" selected>unlimited</option>
+          <option value="2000">2000</option>
+          <option value="1000">1000</option>
+          <option value="500">500</option>
+          <option value="250">250</option>
+          <option value="125">125</option>
+          <option value="75">75</option>
+        </select>
+        kbps
+        <button id="callButton">Call</button>
+        <button id="hangupButton">Hang Up</button>
+        Use synthetic video: <input type="checkbox" id="synthetic">
+      </div>
+      <div class="graph-container" id="bitrateGraph">
+        <div>Bitrate</div>
+        <canvas id="bitrateCanvas"></canvas>
+      </div>
+      <div class="graph-container" id="packetGraph">
+        <div>Packets sent per second</div>
+        <canvas id="packetCanvas"></canvas>
+      </div>
+    </div>
+
+    <script type="module" src="/public/main.js"></script>
+    <script src="/public/graph.js"></script>
+  </body>
+
+</html>
