@@ -18,7 +18,24 @@
       <video id="localVideo" playsinline autoplay muted></video>
       <video id="remoteVideo" playsinline autoplay></video>
 
-      <div id="buttons">
+      <div class="buttons">
+        <label>Resolution:</label>
+        <input type="number" id="width" value="640" /> x
+        <input type="number" id="height" value="480" />
+        <br />
+      
+        <label>Framerate:</label>
+        <input type="number" id="frameRate" value="30" min="1" max="60" />
+        <br />
+      
+        Use synthetic video: <input type="checkbox" id="synthetic" />
+      </div>
+      
+      <div class="buttons">
+        <button id="callButton">Call</button>
+        <button id="hangupButton">Hang Up</button>
+        <br />
+
         <label>Bandwidth:</label>
         <select id="bandwidth" disabled>
           <option value="unlimited" selected>unlimited</option>
@@ -30,16 +47,14 @@
           <option value="75">75</option>
         </select>
         kbps
-        <button id="callButton">Call</button>
-        <button id="hangupButton">Hang Up</button>
-        Use synthetic video: <input type="checkbox" id="synthetic">
       </div>
+
       <div class="graph-container" id="bitrateGraph">
-        <div>Bitrate</div>
+        <div>Bitrate: <span id="bitrateValue"></span> bps</div>
         <canvas id="bitrateCanvas"></canvas>
       </div>
       <div class="graph-container" id="packetGraph">
-        <div>Packets sent per second</div>
+        <div>Packets sent per second: <span id="packetValue"></span></div>
         <canvas id="packetCanvas"></canvas>
       </div>
     </div>
@@ -47,5 +62,4 @@
     <script type="module" src="/public/main.js"></script>
     <script src="/public/graph.js"></script>
   </body>
-
 </html>

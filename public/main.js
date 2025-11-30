@@ -5,6 +5,9 @@ const localVideo = document.querySelector('video#localVideo');
 const callButton = document.querySelector('button#callButton');
 const hangupButton = document.querySelector('button#hangupButton');
 const bandwidthSelector = document.querySelector('select#bandwidth');
+const width = document.querySelector('input#width');
+const height = document.querySelector('input#height');
+const frameRate = document.querySelector('input#frameRate');
 const synthetic = document.querySelector('input#synthetic');
 
 hangupButton.disabled = true;
@@ -44,7 +47,9 @@ async function call() {
   await createTransports();
 
   // Obtener stream de video
-  const video = { frameRate: 30, width: 640, height: 480 };
+  const video = {
+    frameRate: frameRate.value, width: width.value, height: height.value
+  };
 
   if (synthetic.checked) {
     console.log('Requesting synthetic local stream');
@@ -224,9 +229,15 @@ window.setInterval(async () => {
         bitrateGraph.setDataSeries([bitrateSeries, headerrateSeries]);
         bitrateGraph.updateEndDate();
 
-        packetSeries.addPoint(now, packets - lastResult.get(report.id).packetsSent);
+        const packetsPerSecond = packets - lastResult.get(report.id).packetsSent;
+
+        packetSeries.addPoint(now, packetsPerSecond);
         packetGraph.setDataSeries([packetSeries]);
         packetGraph.updateEndDate();
+
+        // update text values
+        document.getElementById('bitrateValue').innerText = Math.ceil(bitrate);
+        document.getElementById('packetValue').innerText = packetsPerSecond;
       }
     }
   });
