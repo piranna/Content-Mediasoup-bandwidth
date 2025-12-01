@@ -212,34 +212,42 @@ window.setInterval(async () => {
   const stats = await producer.getStats();
 
   stats.forEach(report => {
-    if (report.type === 'outbound-rtp') {
-      const now = report.timestamp;
-      const bytes = report.bytesSent;
-      const headerBytes = report.headerBytesSent || 0;
-      const packets = report.packetsSent;
-
-      if (lastResult && lastResult.has(report.id)) {
-        const bitrate = 8 * (bytes - lastResult.get(report.id).bytesSent) /
-          (now - lastResult.get(report.id).timestamp);
-        const headerrate = 8 * (headerBytes - lastResult.get(report.id).headerBytesSent) /
-          (now - lastResult.get(report.id).timestamp);
-
-        bitrateSeries.addPoint(now, bitrate);
-        headerrateSeries.addPoint(now, headerrate);
-        bitrateGraph.setDataSeries([bitrateSeries, headerrateSeries]);
-        bitrateGraph.updateEndDate();
-
-        const packetsPerSecond = packets - lastResult.get(report.id).packetsSent;
-
-        packetSeries.addPoint(now, packetsPerSecond);
-        packetGraph.setDataSeries([packetSeries]);
-        packetGraph.updateEndDate();
-
-        // update text values
-        document.getElementById('bitrateValue').innerText = Math.ceil(bitrate);
-        document.getElementById('packetValue').innerText = packetsPerSecond;
-      }
+    if (report.type !== 'outbound-rtp') {
+      return;
     }
+
+    const previousReport = lastResult?.get(report.id);
+    if (!previousReport) {
+      return;
+    }
+
+    const now = report.timestamp;
+    const bytes = report.bytesSent;
+    const headerBytes = report.headerBytesSent || 0;
+    const packets = report.packetsSent;
+
+    // calculate bitrate
+    const bitrate = 8 * (bytes - previousReport.bytesSent) /
+      (now - previousReport.timestamp) * 1000;
+    const headerrate = 8 * (headerBytes - previousReport.headerBytesSent) /
+      (now - previousReport.timestamp) * 1000;
+
+    // append to chart
+    bitrateSeries.addPoint(now, bitrate);
+    headerrateSeries.addPoint(now, headerrate);
+    bitrateGraph.setDataSeries([bitrateSeries, headerrateSeries]);
+    bitrateGraph.updateEndDate();
+
+    // calculate number of packets and append to chart
+    const packetsPerSecond = packets - previousReport.packetsSent;
+
+    packetSeries.addPoint(now, packetsPerSecond);
+    packetGraph.setDataSeries([packetSeries]);
+    packetGraph.updateEndDate();
+
+    // update text values
+    document.getElementById('bitrateValue').innerText = Math.ceil(bitrate);
+    document.getElementById('packetValue').innerText = packetsPerSecond;
   });
 
   lastResult = stats;
