@@ -9,6 +9,8 @@ const width = document.querySelector('input#width');
 const height = document.querySelector('input#height');
 const frameRate = document.querySelector('input#frameRate');
 const synthetic = document.querySelector('input#synthetic');
+const codecSelector = document.querySelector('select#codec');
+const currentCodecEl = document.querySelector('#currentCodec');
 
 hangupButton.disabled = true;
 callButton.onclick = call;
@@ -63,12 +65,34 @@ async function call() {
 
   // Producir video
   const videoTrack = localStream.getVideoTracks()[0];
+  const selectedCodecMime = codecSelector?.value || 'auto';
+
+  let codecParam = undefined;
+  if (selectedCodecMime && selectedCodecMime !== 'auto') {
+    // Buscar códec compatible en device.rtpCapabilities por mimeType
+    const codec = device.rtpCapabilities.codecs.find(c => c.mimeType === selectedCodecMime && c.kind === 'video');
+    if (!codec) {
+      console.warn(`Codec ${selectedCodecMime} no soportado por el servidor/navegador. Usando auto-negociación.`);
+    } else {
+      codecParam = codec;
+    }
+  }
+
   producer = await sendTransport.produce({
     track: videoTrack,
     encodings: [{ maxBitrate: 2000000 }],
+    codec: codecParam,
   });
 
   console.log('Producer created:', producer.id);
+  // Mostrar códec negociado
+  try {
+    const usedCodec = producer.rtpParameters?.codecs?.[0];
+    const mime = usedCodec?.mimeType || '(desconocido)';
+    if (currentCodecEl) currentCodecEl.textContent = mime;
+  } catch (e) {
+    console.warn('No se pudo determinar el códec negociado:', e);
+  }
 
   // Iniciar gráficas
   bitrateSeries = new TimelineDataSeries();

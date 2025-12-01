@@ -26,6 +26,13 @@
       
         <label>Framerate:</label>
         <input type="number" id="frameRate" value="30" min="1" max="60" />
+        <label>Codec:</label>
+        <select id="codec">
+          <option value="auto" selected>auto</option>
+          <option value="video/VP8">VP8</option>
+          <option value="video/VP9">VP9</option>
+          <option value="video/H264">H264</option>
+        </select>
         <br />
       
         Use synthetic video: <input type="checkbox" id="synthetic" />
@@ -34,6 +41,11 @@
       <div class="buttons">
         <button id="callButton">Call</button>
         <button id="hangupButton">Hang Up</button>
+        <br />
+
+        <div class="label">
+          Codec en uso: <span id="currentCodec">(desconocido)</span>
+        </div>
         <br />
 
         <label>Bandwidth:</label>
