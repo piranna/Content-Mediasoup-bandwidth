@@ -1,4 +1,4 @@
-import * as mediasoupClient from 'https://esm.sh/mediasoup-client';
+import * as mediasoupClient from 'https://esm.sh/mediasoup-client@^3.18.1';
 
 const remoteVideo = document.querySelector('video#remoteVideo');
 const localVideo = document.querySelector('video#localVideo');

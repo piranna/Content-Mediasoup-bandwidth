@@ -10,7 +10,6 @@
   "author": "Jesús Leganés-Combarro",
   "license": "MIT",
   "dependencies": {
-    "mediasoup": "^3.19.12",
-    "mediasoup-client": "^3.18.1"
+    "mediasoup": "^3.19.12"
   }
 }
