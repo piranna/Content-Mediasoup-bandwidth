@@ -49,6 +49,12 @@ async function createWorker() {
         'level-asymmetry-allowed': 1,
       },
     },
+    {
+      kind: 'video',
+      mimeType: 'video/AV1',
+      clockRate: 90000,
+      parameters: {},
+    },
   ];
 
   router = await worker.createRouter({ mediaCodecs });

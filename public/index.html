@@ -11,14 +11,21 @@
   </head>
 
   <body>
-
     <div id="container">
       <h1>Mediasoup <span>adjust bandwidth</span></h1>
 
       <video id="localVideo" playsinline autoplay muted></video>
       <video id="remoteVideo" playsinline autoplay></video>
 
-      <div class="buttons">
+      <fieldset id="settingsFieldset" class="buttons">
+        <legend>Call Settings</legend>
+
+        <label>Codec:</label>
+        <select id="codec">
+          <option value="">Loading codecs...</option>
+        </select>
+        <br />
+
         <label>Resolution:</label>
         <input type="number" id="width" value="640" /> x
         <input type="number" id="height" value="480" />
@@ -26,26 +33,14 @@
 
         <label>Framerate:</label>
         <input type="number" id="frameRate" value="30" min="1" max="60" />
-        <label>Codec:</label>
-        <select id="codec">
-          <option value="auto" selected>auto</option>
-          <option value="video/VP8">VP8</option>
-          <option value="video/VP9">VP9</option>
-          <option value="video/H264">H264</option>
-        </select>
         <br />
 
         Use synthetic video: <input type="checkbox" id="synthetic" />
-      </div>
+      </fieldset>
 
       <div class="buttons">
         <button id="callButton">Call</button>
         <button id="hangupButton">Hang Up</button>
-        <br />
-
-        <div class="label">
-          Codec en uso: <span id="currentCodec">(desconocido)</span>
-        </div>
         <br />
 
         <label>Bandwidth:</label>
@@ -68,6 +63,12 @@
       <div class="graph-container" id="packetGraph">
         <div>Packets sent per second: <span id="packetValue"></span></div>
         <canvas id="packetCanvas"></canvas>
+      </div>
+      <div id="csvRow" style="margin-top:12px;font-family:monospace">
+        CSV:
+        <code id="csvLine">
+                      codec,width,height,framerate,max_bps,avg_bps,max_packets,avg_packets
+                    </code>
       </div>
     </div>
 

@@ -1,15 +1,22 @@
 {
   "name": "content-mediasoup-bandwidth",
-  "version": "1.0.0",
+  "version": "0.0.0",
   "description": "Mediasoup bandwidth testing with echo functionality",
   "type": "module",
   "scripts": {
+    "plot": "node ./scripts/plot_bitrate.js",
     "start": "node server.js"
   },
-  "keywords": ["mediasoup", "webrtc", "bandwidth", "echo"],
+  "keywords": [
+    "mediasoup",
+    "webrtc",
+    "bandwidth",
+    "echo"
+  ],
   "author": "Jesús Leganés-Combarro",
   "license": "MIT",
   "dependencies": {
+    "csv-parse": "^6.1.0",
     "mediasoup": "^3.19.12"
   }
 }
