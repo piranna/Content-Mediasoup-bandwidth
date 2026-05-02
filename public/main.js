@@ -96,9 +96,6 @@ async function call() {
   device = new mediasoupClient.Device();
   await device.load({ routerRtpCapabilities });
 
-  // Poblar selector de códecs disponibles
-  populateCodecSelectorFromDevice(device);
-
   // Crear transportes
   await createTransports();
 
