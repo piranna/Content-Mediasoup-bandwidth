@@ -8,7 +8,12 @@ import { parse } from 'csv-parse/sync';
 let records;
 try {
   const csvContent = readFileSync('stats.csv', 'utf-8');
-  records = parse(csvContent, { columns: true, skip_empty_lines: true, cast: true });
+  records = parse(csvContent, {
+    columns: true,
+    skip_empty_lines: true,
+    cast: true,
+    comment: '#'
+  });
 } catch (err) {
   console.error('Error: No se encontró el archivo stats.csv');
   process.exit(1);
