@@ -330,6 +330,8 @@ bandwidthSelector.onchange = async () => {
 window.setInterval(async () => {
   if (!producer) return;
 
+  if (producer.closed) return;
+
   const stats = await producer.getStats();
 
   stats.forEach(report => {
