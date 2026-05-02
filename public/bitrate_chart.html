@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitrate por Resolución y Codec</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+    .container { max-width: 1400px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    h1 { text-align: center; color: #333; }
+    #chartContainer { position: relative; height: 600px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Bitrate promedio y máximo por resolución y codec</h1>
+    <div id="chartContainer">
+      <canvas id="bitrateChart"></canvas>
+    </div>
+  </div>
+  <script>
+    const ctx = document.getElementById('bitrateChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: { labels: ["2x2","4x3","8x6","20x15","40x30","80x60","160x120","320x240","640x480"], datasets: [{"label":"VP8 (avg)","data":[0.2,0.2,0.327,3,8,15,55,100,219.648],"borderColor":"#1f77b4","backgroundColor":"#1f77b4","borderWidth":2,"pointRadius":4,"borderDash":[],"fill":false,"spanGaps":true},{"label":"VP8 (max)","data":[0.5,0.8,1.888,30,45,55,120,300,585.822],"borderColor":"#1f77b4","backgroundColor":"#1f77b4","borderWidth":1.5,"pointRadius":3,"pointStyle":"rect","borderDash":[5,5],"fill":false,"spanGaps":true},{"label":"VP9 (avg)","data":[0.174,0.235,0.224,0.742,3.42,12.58,45.085,null,null],"borderColor":"#ff7f0e","backgroundColor":"#ff7f0e","borderWidth":2,"pointRadius":4,"borderDash":[],"fill":false,"spanGaps":true},{"label":"VP9 (max)","data":[0.593,0.768,1.209,2.817,27.815,52.498,100.124,null,null],"borderColor":"#ff7f0e","backgroundColor":"#ff7f0e","borderWidth":1.5,"pointRadius":3,"pointStyle":"rect","borderDash":[5,5],"fill":false,"spanGaps":true},{"label":"AV1 (avg)","data":[0.16,0.18,0.203,0.684,1.976,5.866,26.721,82.495,169.322],"borderColor":"#2ca02c","backgroundColor":"#2ca02c","borderWidth":2,"pointRadius":4,"borderDash":[],"fill":false,"spanGaps":true},{"label":"AV1 (max)","data":[0.465,0.665,0.784,22.954,38.006,41.945,58.218,177.602,441.201],"borderColor":"#2ca02c","backgroundColor":"#2ca02c","borderWidth":1.5,"pointRadius":3,"pointStyle":"rect","borderDash":[5,5],"fill":false,"spanGaps":true}] },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: true, position: 'right', labels: { font: { size: 11 } } },
+          tooltip: { mode: 'index', intersect: false }
+        },
+        scales: {
+          x: { title: { display: true, text: 'Resolución', font: { size: 14 } }, ticks: { autoSkip: false, maxRotation: 45, minRotation: 45 } },
+          y: { title: { display: true, text: 'Bitrate (kbps)', font: { size: 14 } }, beginAtZero: true }
+        },
+        interaction: { mode: 'nearest', axis: 'x', intersect: false }
+      }
+    });
+  </script>
+</body>
+</html>
